@@ -1,0 +1,195 @@
+.hm-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.7rem;
+    border-radius: 0.45rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.hm-N {
+    background-color: #f1f5f9;
+    color: #94a3b8;
+}
+
+.hm-B {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.hm-M {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.hm-A {
+    background-color: #ffe4e6;
+    color: #be123c;
+}
+
+.hm-col-active {
+    background-color: rgba(2, 132, 199, 0.1) !important;
+}
+
+.hm-col-active .hm-cell {
+    transform: scale(1.16);
+    box-shadow: 0 0 0 2px #0284c7;
+}
+
+.hm-col-mtpod {
+    background-color: rgba(225, 29, 72, 0.08) !important;
+}
+
+.hm-col-mtpod .hm-cell.hm-A {
+    box-shadow: 0 0 0 2px #e11d48;
+}
+
+.rpo-bar-track {
+    height: 0.45rem;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.rpo-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0078d4, #38bdf8, #10b981);
+    transform-origin: left;
+    animation: growBar 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes growBar {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.interdep-line {
+    stroke: #0284c7;
+    stroke-width: 2.4;
+    stroke-dasharray: 7 8;
+    fill: none;
+    animation: flowDash 1.4s linear infinite;
+}
+
+.interdep-line-out {
+    stroke: #10b981;
+    stroke-width: 2.4;
+    stroke-dasharray: 7 8;
+    fill: none;
+    animation: flowDash 1.4s linear infinite;
+}
+
+.crisis-beacon {
+    position: relative;
+}
+
+.crisis-beacon::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 9999px;
+    background: currentColor;
+    opacity: 0.35;
+    animation: beaconPulse 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes beaconPulse {
+    0% {
+        transform: scale(0.85);
+        opacity: 0.45;
+    }
+
+    100% {
+        transform: scale(1.9);
+        opacity: 0;
+    }
+}
+
+.phase-card {
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.phase-card.phase-reached {
+    border-color: rgba(56, 189, 248, 0.6) !important;
+    box-shadow: 0 14px 30px -12px rgba(2, 132, 199, 0.28);
+    transform: translateY(-2px);
+}
+
+.playbook-step {
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.playbook-step:hover {
+    transform: translateX(4px);
+}
+
+.playbook-step.step-done {
+    border-color: rgba(16, 185, 129, 0.45) !important;
+    background-color: rgba(16, 185, 129, 0.08) !important;
+}
+
+html.dark .hm-N {
+    background-color: rgba(148, 163, 184, 0.12);
+    color: #64748b;
+}
+
+html.dark .hm-B {
+    background-color: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+}
+
+html.dark .hm-M {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+}
+
+html.dark .hm-A {
+    background-color: rgba(244, 63, 94, 0.24);
+    color: #fb7185;
+}
+
+html.dark .hm-col-active {
+    background-color: rgba(56, 189, 248, 0.14) !important;
+}
+
+html.dark .hm-col-active .hm-cell {
+    box-shadow: 0 0 0 2px #38bdf8;
+}
+
+html.dark .rpo-bar-track {
+    background: rgba(148, 163, 184, 0.18);
+}
+
+html.dark .interdep-line {
+    stroke: #38bdf8;
+}
+
+html.dark .interdep-line-out {
+    stroke: #34d399;
+}
+
+html.dark select {
+    background-color: #0d182b !important;
+    color: #f8fafc !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+}
+@media (max-width: 640px) {
+    #bia-tactico .flex.justify-between.text-\[10px\] {
+        overflow-x: auto;
+        gap: 0.65rem;
+        padding-bottom: 0.25rem;
+    }
+
+    #bia-tactico .flex.justify-between.text-\[10px\] span {
+        flex-shrink: 0;
+    }
+}
